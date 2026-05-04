@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd6e0, #ffeef5);
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+#message {
+    font-size: 42px;
+    font-weight: bold;
+    border-right: 3px solid black;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#flower {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1.5s ease;
+    margin-top: 20px;
+    font-size: 80px;
+}
+
+.show {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+}
+</style>
+</head>
+
+<body>
+
+<div>
+    <div id="message"></div>
+    <div id="flower">💐</div>
+</div>
+
+<script>
+let text = "ano tara?";
+let i = 0;
+
+function type() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 120);
+    }
+}
+
+type();
+
+setTimeout(() => {
+    document.getElementById("message").style.borderRight = "none";
+    document.getElementById("flower").classList.add("show");
+}, 5000);
+</script>
+
+</body>
+</html>
